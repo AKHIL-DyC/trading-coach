@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Coach AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="logo">📈 Trading Coach</div>
+      <div class="header-actions">
+        <button id="rulebookBtn" title="Rulebook">📖</button>
+        <button id="dashboardBtn" title="Dashboard">📊</button>
+        <button id="settingsBtn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <div id="chatContainer">
+      <div id="messages"></div>
+      <div id="loadingIndicator" class="hidden">
+        <span class="spinner"></span> Thinking...
+      </div>
+    </div>
+
+    <div id="tradeForm" class="hidden">
+      <div class="form-group">
+        <label id="formLabel">Enter value</label>
+        <div class="form-input-row">
+          <input type="text" id="formInput" placeholder="Type here...">
+          <button id="formSubmit">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="inputArea">
+      <div id="quickActions">
+        <button class="action-btn trade-action" data-action="trade">📸 Took a trade</button>
+        <button class="action-btn" data-action="sl">🔴 Hit SL</button>
+        <button class="action-btn" data-action="tp">🟢 Hit TP</button>
+        <button class="action-btn" data-action="close">⏹ Closed</button>
+        <button class="action-btn" data-action="rulebook">📖 Ask Rulebook</button>
+      </div>
+      <div id="chatInput">
+        <textarea id="messageInput" placeholder="Message your coach..." rows="1"></textarea>
+        <button id="sendBtn">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2>Settings</h2>
+      <label class="modal-label">Groq API Key</label>
+      <input type="password" id="apiKeyInput" class="modal-input" placeholder="gsk_...">
+      <div class="modal-actions">
+        <button id="saveSettings" class="btn-primary">Save</button>
+        <button id="closeSettings" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rulebookModal" class="modal-overlay hidden">
+    <div class="modal modal-wide">
+      <h2>📖 Rulebook</h2>
+      <p class="modal-hint">Paste your trading firm's rules below. Then ask questions about them in the chat.</p>
+      <textarea id="rulebookInput" class="modal-textarea" placeholder="Paste your trading rules here..."></textarea>
+      <div class="modal-actions">
+        <button id="saveRulebook" class="btn-primary">Save</button>
+        <button id="closeRulebook" class="btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

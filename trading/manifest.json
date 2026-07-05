@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Trading Coach AI",
+  "version": "1.0.0",
+  "description": "AI trading coach that logs trades with screenshots, tracks SL/TP, and stores results locally",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://api.groq.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "action": {
+    "default_title": "Trading Coach AI",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}
